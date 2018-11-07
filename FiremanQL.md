@@ -54,7 +54,7 @@ The order by clause has the following shape:
 
 Order by clauses consist of a symbol indicating the order direction (`^` for ascending, `_` for descending) followed by the identifier of the field used for ordering.
 
-### Order by
+### Limit
 
 The limit clause has the following shape:
 
