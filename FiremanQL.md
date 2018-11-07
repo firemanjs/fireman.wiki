@@ -61,7 +61,7 @@ The limit clause has the following shape:
 ```
 # <number>
 ```
-Limit clauses consist of a `#` followed by a number indicating the limitation of the query 
+To limit the number of documents/nodes retrieved one limit clause can be inserted in a collection expression: just type hashtag followed by the number of items.
 
 ## Document expressions
 
