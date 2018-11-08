@@ -13,7 +13,9 @@ foo/bar/baz
 
 ## Identifiers
 
-Literal parts of the path and identifiers in expressions cannot contain the following characters: /, {, }, [, ], ,, ^, _, =, <, > and whitespaces. All of those characters except the forward slash can be used if the identifier is surrounded by single or double quotes:
+Identifiers are used to reference nodes, documents, collections or fields inside of documents' data.
+
+They can't contain the following characters: `/`, `{`, `}`, `[`, `]`, `,`, `^`, `_`, `=`, `<`, `>` and whitespaces. All of those characters except the forward slash can be used if the identifier is surrounded by single or double quotes:
 
 ```
 foo/"b,a{r}"/['b^a_z' == 2]
@@ -21,14 +23,12 @@ foo/"b,a{r}"/['b^a_z' == 2]
 
 ## Collection expressions
 
-Collection expressions can be included in the path, usually (but not necessarily) at the end, enclosed in squared brackets:
+Collection expressions can be included in the path, in place of the document ids, enclosed in square brackets.  
+They can contain clauses like where, order by etc. depending on the target database.
 
 ```
 foo/bar/[ /* Expression */ ]
 ```
-
-Collection expressions can be included in the path, in place of the document ids, enclosed in square brackets.
-They can contain clauses like where, order by etc. depending on the target database.
 
 ### Where (Firestore only)
 
@@ -61,11 +61,12 @@ The limit clause has the following shape:
 ```
 # <number>
 ```
+
 To limit the number of documents/nodes retrieved one limit clause can be inserted in a collection expression: just type hashtag followed by the number of items.
 
 ## Document expressions
 
-Document expressions can be used to restrict the queried documents to certain fields.
+Document expressions can be used to restrict the queried documents/nodes to certain fields.
 
 ```
 foo/bar/{ /* Document expression */ }
