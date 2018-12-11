@@ -175,3 +175,22 @@ And order them:
 cities/[^population, state == 'CO', name == 'Denver']/{name, population}
 ```
 
+## Nested queries
+
+Nested queries can be performed by using more than one collection expression in the path.
+
+The following query selects all family members with a name lexicographically grater than B that live in houses with more than 3 floors:
+
+```
+houses/[floors >= 3]/family/[name >= 'B']
+```
+
+The `*` wildcard can also be used to select all documents:
+
+```
+houses/*/family/*
+```
+
+selects all the family members in all houses.
+
+> **:warning: Use carefully!** This can be particularly expensive in terms of Firebase read quotas.
